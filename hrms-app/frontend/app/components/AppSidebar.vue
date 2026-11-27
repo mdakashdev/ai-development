@@ -24,7 +24,8 @@ const sections = computed(() => {
     .filter(s => s.items.length);
 });
 
-const { user } = useCurrentUser();
+const { user, can } = useCurrentUser();
+const visibleFooter = computed(() => footerItems.filter(f => can(f.roles)));
 const logout = () => navigateTo('/login'); // TODO: call auth logout (FR-AUTH-03)
 </script>
 
@@ -92,11 +93,14 @@ const logout = () => navigateTo('/login'); // TODO: call auth logout (FR-AUTH-03
       <p v-if="!sections.length && !rail" class="px-3 py-4 text-sm text-slate-400">No matching menu.</p>
     </nav>
 
-    <!-- Footer: Settings + user -->
+    <!-- Footer: footer items (e.g. Settings) + user -->
     <div>
-      <NuxtLink to="/settings" class="nav-item mx-auto mb-3 !w-[calc(100%-28px)]" :class="[isActive('/settings') && 'nav-item-active', rail && 'justify-center px-0']" :title="rail ? 'Settings' : undefined">
-        <AppIcon name="settings" class="h-[22px] w-[22px] shrink-0 text-slate-600" />
-        <span v-if="!rail">Settings</span>
+      <NuxtLink
+        v-for="f in visibleFooter" :key="f.to" :to="f.to!" class="nav-item mx-auto mb-3 !w-[calc(100%-28px)]"
+        :class="[isActive(f.to) && 'nav-item-active', rail && 'justify-center px-0']" :title="rail ? f.label : undefined"
+      >
+        <AppIcon :name="f.icon" class="h-[22px] w-[22px] shrink-0 text-slate-600" />
+        <span v-if="!rail">{{ f.label }}</span>
       </NuxtLink>
       <div class="flex items-center gap-3 border-t border-slate-200 px-3.5 py-3" :class="rail && 'flex-col'">
         <AppIcon name="user" class="h-10 w-10 shrink-0 text-slate-800" :stroke-width="1.5" />

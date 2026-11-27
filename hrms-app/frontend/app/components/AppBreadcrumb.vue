@@ -3,7 +3,7 @@
 const route = useRoute();
 const label = computed(() => {
   const n = flatNav.find(n => n.to === route.path);
-  return n?.label ?? ({ '/settings': 'Settings', '/notifications': 'Notifications' } as Record<string, string>)[route.path];
+  return n?.label;
 });
 </script>
 
