@@ -1,0 +1,10 @@
+// HRMS Prisma schema — models to be added per SRS modules.
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+}
